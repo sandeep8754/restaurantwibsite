@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Recipe - Tasty Recipes Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <!-- Admin Header -->
+    <header class="admin-header">
+        <div class="container">
+            <div class="admin-nav">
+                <div class="admin-nav-left">
+                    <h1 class="logo">Tasty Recipes Admin</h1>
+                    <span class="admin-welcome" id="adminWelcome">Welcome, Admin</span>
+                </div>
+                <div class="admin-nav-right">
+                    <a href="admin-dashboard.html" class="nav-link">Dashboard</a>
+                    <a href="index.html" class="nav-link">View Site</a>
+                    <button class="admin-logout-btn" id="adminLogoutBtn">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="admin-dashboard">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h2>Add New Recipe</h2>
+                <p>Fill in the details below to add a new recipe to the website</p>
+            </div>
+
+            <!-- Add Recipe Form -->
+            <form class="add-recipe-form" id="addRecipeForm">
+                <!-- Basic Information -->
+                <div class="form-section">
+                    <h4>Basic Information</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="recipeTitle" class="form-label">Recipe Title *</label>
+                            <input type="text" id="recipeTitle" class="form-input" placeholder="Enter recipe title" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="recipeCuisine" class="form-label">Cuisine *</label>
+                            <select id="recipeCuisine" class="form-select" required>
+                                <option value="">Select cuisine</option>
+                                <option value="American">American</option>
+                                <option value="Italian">Italian</option>
+                                <option value="Indian">Indian</option>
+                                <option value="Mexican">Mexican</option>
+                                <option value="Chinese">Chinese</option>
+                                <option value="Japanese">Japanese</option>
+                                <option value="Thai">Thai</option>
+                                <option value="French">French</option>
+                                <option value="Greek">Greek</option>
+                                <option value="Mediterranean">Mediterranean</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="recipeType" class="form-label">Recipe Type *</label>
+                            <select id="recipeType" class="form-select" required>
+                                <option value="">Select type</option>
+                                <option value="Appetizer">Appetizer</option>
+                                <option value="Main Course">Main Course</option>
+                                <option value="Dessert">Dessert</option>
+                                <option value="Beverage">Beverage</option>
+                                <option value="Snack">Snack</option>
+                                <option value="Breakfast">Breakfast</option>
+                                <option value="Lunch">Lunch</option>
+                                <option value="Dinner">Dinner</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="recipeRating" class="form-label">Initial Rating</label>
+                            <input type="number" id="recipeRating" class="form-input" placeholder="4.5" min="0" max="5" step="0.1">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="recipeDescription" class="form-label">Description *</label>
+                        <textarea id="recipeDescription" class="form-textarea" placeholder="Enter a detailed description of the recipe" required></textarea>
+                    </div>
+                </div>
+
+                <!-- Recipe Image -->
+                <div class="form-section">
+                    <h4>Recipe Image</h4>
+                    <div class="form-group">
+                        <label for="recipeImage" class="form-label">Image URL *</label>
+                        <input type="url" id="recipeImage" class="form-input" placeholder="https://example.com/recipe-image.jpg" required>
+                    </div>
+                    <div class="image-preview" id="imagePreview">
+                        <p>Image preview will appear here</p>
+                    </div>
+                </div>
+
+                <!-- Tags -->
+                <div class="form-section">
+                    <h4>Recipe Tags</h4>
+                    <div class="form-group">
+                        <label class="form-label">Add Tags</label>
+                        <div class="tags-input" id="tagsInput">
+                            <input type="text" id="tagInput" placeholder="Type a tag and press Enter">
+                        </div>
+                        <div class="tags-list" id="tagsList"></div>
+                    </div>
+                </div>
+
+                <!-- Ingredients -->
+                <div class="form-section">
+                    <h4>Ingredients</h4>
+                    <div class="ingredients-container" id="ingredientsContainer">
+                        <div class="ingredient-row">
+                            <div class="form-group">
+                                <label class="form-label">Quantity</label>
+                                <input type="text" class="form-input ingredient-quantity" placeholder="e.g., 2 cups">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Ingredient Name</label>
+                                <input type="text" class="form-input ingredient-name" placeholder="e.g., All-purpose flour">
+                            </div>
+                            <button type="button" class="btn-secondary remove-ingredient-btn">Remove</button>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-secondary" id="addIngredientBtn">+ Add Ingredient</button>
+                </div>
+
+                <!-- Instructions -->
+                <div class="form-section">
+                    <h4>Cooking Instructions</h4>
+                    <div class="instructions-container" id="instructionsContainer">
+                        <div class="instruction-row">
+                            <div class="form-group">
+                                <label class="form-label">Step 1</label>
+                                <textarea class="form-textarea instruction-text" placeholder="Enter the first cooking instruction"></textarea>
+                            </div>
+                            <button type="button" class="btn-secondary remove-instruction-btn">Remove</button>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-secondary" id="addInstructionBtn">+ Add Instruction</button>
+                </div>
+
+                <!-- Reviews (Optional) -->
+                <div class="form-section">
+                    <h4>Sample Reviews (Optional)</h4>
+                    <div class="reviews-container" id="reviewsContainer">
+                        <div class="review-row">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Reviewer Name</label>
+                                    <input type="text" class="form-input reviewer-name" placeholder="John Doe">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Rating</label>
+                                    <select class="form-select reviewer-rating">
+                                        <option value="5">5 Stars</option>
+                                        <option value="4">4 Stars</option>
+                                        <option value="3">3 Stars</option>
+                                        <option value="2">2 Stars</option>
+                                        <option value="1">1 Star</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Review Text</label>
+                                <textarea class="form-textarea reviewer-text" placeholder="Enter review text"></textarea>
+                            </div>
+                            <button type="button" class="btn-secondary remove-review-btn">Remove</button>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-secondary" id="addReviewBtn">+ Add Review</button>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn-primary" id="saveRecipeBtn">
+                        <span class="btn-text">Save Recipe</span>
+                        <div class="btn-loader hidden"></div>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="add-recipe.js"></script>
+</body>
+</html> 
